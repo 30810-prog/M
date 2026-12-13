@@ -189,22 +189,22 @@
     table.data-table thead th {
       background: var(--surface-subtle);
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
     table.data-table tbody td {
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -217,13 +217,14 @@
       background: #f8fafc;
     }
 
-    /* สัดส่วนความกว้างคอลัมน์ที่พอดีกับหน้าจอ iPad */
-    .col-id      { width: 8%; }
-    .col-product { width: 20%; }
-    .col-customer{ width: 17%; }
-    .col-status  { width: 13%; }
-    .col-address { width: 28%; }
-    .col-price   { width: 14%; text-align: right; }
+    /* สัดส่วนความกว้าง 7 คอลัมน์ที่พอดีกับหน้าจอ iPad */
+    .col-id       { width: 7%; }
+    .col-product  { width: 16%; }
+    .col-customer { width: 15%; }
+    .col-phone    { width: 15%; }
+    .col-status   { width: 13%; }
+    .col-address  { width: 22%; }
+    .col-price    { width: 12%; text-align: right; }
 
     th.col-price,
     td.col-price {
@@ -232,11 +233,22 @@
       white-space: nowrap;
     }
 
+    .phone-link {
+      color: inherit;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     .status-pill {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       background: #e2e8f0;
       color: #1e293b;
@@ -269,21 +281,22 @@
     /* ปรับแต่งเพิ่มเติมสำหรับ iPad และหน้าจอขนาดกลาง */
     @media (max-width: 1024px) {
       .container {
-        padding: 14px;
+        padding: 12px;
       }
 
       table.data-table thead th,
       table.data-table tbody td {
-        padding: 9px 7px;
-        font-size: 0.8rem;
+        padding: 8px 6px;
+        font-size: 0.78rem;
       }
 
-      .col-id      { width: 8%; }
-      .col-product { width: 20%; }
-      .col-customer{ width: 16%; }
-      .col-status  { width: 14%; }
-      .col-address { width: 28%; }
-      .col-price   { width: 14%; }
+      .col-id       { width: 7%; }
+      .col-product  { width: 16%; }
+      .col-customer { width: 14%; }
+      .col-phone    { width: 16%; }
+      .col-status   { width: 13%; }
+      .col-address  { width: 22%; }
+      .col-price    { width: 12%; }
     }
 
     /* รองรับจอแคบมาก (เช่น แบ่งหน้าจอ iPad Split View หรือมือถือ) */
@@ -335,7 +348,7 @@
     <header class="header">
       <div class="title-group">
         <h1>ตาราง Lazaee</h1>
-        <p>แสดงรายการทั้งหมดจาก Supabase REST API</p>
+        <p>แสดงรายการทั้งหมดจาก Supabase REST API (รวมเบอร์โทร)</p>
       </div>
       <div class="toolbar">
         <span id="rowCountBadge" class="badge">ทั้งหมด 0 รายการ</span>
@@ -360,6 +373,7 @@
             <th class="col-id" scope="col">id</th>
             <th class="col-product" scope="col">product</th>
             <th class="col-customer" scope="col">customer</th>
+            <th class="col-phone" scope="col">phone</th>
             <th class="col-status" scope="col">status</th>
             <th class="col-address" scope="col">address</th>
             <th class="col-price" scope="col">price</th>
@@ -367,7 +381,7 @@
         </thead>
         <tbody id="tableBody">
           <tr class="state-row">
-            <td colspan="6">กำลังโหลดข้อมูล...</td>
+            <td colspan="7">กำลังโหลดข้อมูล...</td>
           </tr>
         </tbody>
       </table>
@@ -413,6 +427,21 @@
       return String(val);
     }
 
+    function formatPhone(val) {
+      if (val === null || val === undefined || String(val).trim() === "") {
+        return "-";
+      }
+      const raw = String(val).trim();
+      const digits = raw.replace(/\D/g, "");
+      if (digits.length === 10) {
+        return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+      }
+      if (digits.length === 9) {
+        return `${digits.slice(0, 2)}-${digits.slice(2, 5)}-${digits.slice(5)}`;
+      }
+      return raw;
+    }
+
     function formatPrice(val) {
       if (val === null || val === undefined || val === "") {
         return "-";
@@ -435,7 +464,7 @@
       if (["pending", "processing", "shipping", "รอดำเนินการ", "กำลังจัดส่ง", "รอชำระ"].includes(s)) {
         return "status-pill is-pending";
       }
-      if (["cancel", "cancelled", "canceled", "failed", "refunded", "ยกเลิก", "ล้มเหลว"].includes(s)) {
+      if (["cancel", "cancelled", "canceled", "failed", "refunded", "ยังไม่ได้ส่ง", "ยกเลิก", "ล้มเหลว"].includes(s)) {
         return "status-pill is-cancel";
       }
       return "status-pill";
@@ -449,7 +478,7 @@
         const tr = document.createElement("tr");
         tr.className = "state-row";
         const td = document.createElement("td");
-        td.colSpan = 6;
+        td.colSpan = 7;
         td.textContent = "ไม่พบข้อมูลในตาราง lazaee";
         tr.appendChild(td);
         tableBody.appendChild(tr);
@@ -476,6 +505,21 @@
         tdCustomer.dataset.label = "customer";
         tdCustomer.textContent = formatValue(row.customer);
 
+        const tdPhone = document.createElement("td");
+        tdPhone.className = "col-phone";
+        tdPhone.dataset.label = "phone";
+        const phoneFormatted = formatPhone(row.phone);
+        if (phoneFormatted === "-") {
+          tdPhone.textContent = "-";
+        } else {
+          const telHref = String(row.phone).replace(/[^+\d]/g, "");
+          const link = document.createElement("a");
+          link.className = "phone-link";
+          link.href = `tel:${telHref || phoneFormatted}`;
+          link.textContent = phoneFormatted;
+          tdPhone.appendChild(link);
+        }
+
         const tdStatus = document.createElement("td");
         tdStatus.className = "col-status";
         tdStatus.dataset.label = "status";
@@ -499,7 +543,7 @@
         tdPrice.dataset.label = "price";
         tdPrice.textContent = formatPrice(row.price);
 
-        tr.append(tdId, tdProduct, tdCustomer, tdStatus, tdAddress, tdPrice);
+        tr.append(tdId, tdProduct, tdCustomer, tdPhone, tdStatus, tdAddress, tdPrice);
         fragment.appendChild(tr);
       }
 
@@ -510,12 +554,12 @@
       clearError();
       refreshBtn.disabled = true;
       refreshBtn.textContent = "กำลังโหลด...";
-      tableBody.innerHTML = `<tr class="state-row"><td colspan="6">กำลังดึงข้อมูลจากตาราง lazaee...</td></tr>`;
+      tableBody.innerHTML = `<tr class="state-row"><td colspan="7">กำลังดึงข้อมูลจากตาราง lazaee...</td></tr>`;
 
       const baseUrl = SUPABASE_REST_URL.endsWith("/")
         ? SUPABASE_REST_URL
         : `${SUPABASE_REST_URL}/`;
-      const endpoint = `${baseUrl}${encodeURIComponent(TABLE_NAME)}?select=id,product,customer,status,address,price&order=id.asc`;
+      const endpoint = `${baseUrl}${encodeURIComponent(TABLE_NAME)}?select=id,product,customer,phone,status,address,price&order=id.asc`;
 
       try {
         const response = await fetch(endpoint, {
@@ -567,7 +611,7 @@
 
         showError(msg, detail);
         rowCountBadge.textContent = "เกิดข้อผิดพลาด";
-        tableBody.innerHTML = `<tr class="state-row"><td colspan="6">ไม่สามารถแสดงข้อมูลได้ กรุณาตรวจสอบแผงแจ้งเตือนด้านบน</td></tr>`;
+        tableBody.innerHTML = `<tr class="state-row"><td colspan="7">ไม่สามารถแสดงข้อมูลได้ กรุณาตรวจสอบแผงแจ้งเตือนด้านบน</td></tr>`;
       } finally {
         refreshBtn.disabled = false;
         refreshBtn.textContent = "รีเฟรชข้อมูล";
