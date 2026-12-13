@@ -6,20 +6,23 @@
   <title>Lazaee — รายการทั้งหมด</title>
   <style>
     :root {
-      --bg-base: #eef2ff;
       --bg-grad:
-        radial-gradient(circle at 8% 6%, rgba(79, 70, 229, 0.14), transparent 38%),
-        radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.13), transparent 36%),
-        radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.08), transparent 45%),
-        linear-gradient(180deg, #f1f5f9 0%, #e8eef6 100%);
+        radial-gradient(circle at 8% 6%, rgba(244, 63, 94, 0.16), transparent 40%),
+        radial-gradient(circle at 92% 10%, rgba(249, 115, 22, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(251, 146, 60, 0.12), transparent 48%),
+        linear-gradient(180deg, #fff7f5 0%, #ffedd5 100%);
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #dbe3ee;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: rgba(79, 70, 229, 0.14);
+      --surface-subtle: #fffaf7;
+      --text: #1c1917;
+      --muted: #78716c;
+      --border: #fed7aa;
+      --pink: #ec4899;
+      --pink-dark: #db2777;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-soft: rgba(244, 63, 94, 0.16);
       --success: #059669;
       --success-hover: #047857;
       --danger: #e11d48;
@@ -27,10 +30,10 @@
       --error-bg: #fef2f2;
       --error-border: #fecaca;
       --error-text: #991b1b;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-sm: 11px;
+      --shadow: 0 16px 34px -12px rgba(234, 88, 12, 0.16), 0 4px 12px -4px rgba(219, 39, 119, 0.08);
+      --shadow-sm: 0 6px 16px -4px rgba(234, 88, 12, 0.12);
     }
 
     * {
@@ -53,10 +56,10 @@
       width: 100%;
       max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 20px 40px;
+      padding: 24px 20px 42px;
     }
 
-    /* ส่วนหัวตกแต่งสไตล์การ์ดพรีเมียม */
+    /* ส่วนหัวเด่นด้วยสีชมพู-ส้ม */
     .header {
       display: flex;
       flex-wrap: wrap;
@@ -65,19 +68,19 @@
       gap: 14px;
       margin-bottom: 18px;
       padding: 20px 24px;
-      background: linear-gradient(125deg, #ffffff 0%, #f5f7ff 55%, #ecfdf5 100%);
-      border: 1px solid #cbd5e1;
-      border-top: 4px solid var(--accent);
+      background: linear-gradient(125deg, #ffffff 0%, #fff1f2 52%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      border-top: 5px solid var(--pink);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
 
     .title-group h1 {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #1e1b4b 0%, #4f46e5 55%, #059669 100%);
+      background: linear-gradient(90deg, #be185d 0%, #ec4899 45%, #ea580c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -97,40 +100,40 @@
 
     .badge {
       background: #ffffff;
-      border: 1px solid var(--border);
-      color: #1e293b;
+      border: 1.5px solid #fdba74;
+      color: #9a3412;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       box-shadow: var(--shadow-sm);
     }
 
     .badge.is-live {
-      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-      border-color: #a5b4fc;
-      color: #3730a3;
+      background: linear-gradient(135deg, #fdf2f8 0%, #ffedd5 100%);
+      border-color: #f472b6;
+      color: #be185d;
     }
 
     .btn {
       appearance: none;
-      border: 1px solid var(--accent);
-      background: linear-gradient(180deg, #6366f1 0%, var(--accent) 100%);
+      border: none;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
       color: #ffffff;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
-      transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 6px 16px -3px rgba(236, 72, 153, 0.38), 0 3px 8px -2px rgba(249, 115, 22, 0.3);
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
-      background: linear-gradient(180deg, #4f46e5 0%, var(--accent-hover) 100%);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 20px -3px rgba(236, 72, 153, 0.45), 0 4px 10px -2px rgba(249, 115, 22, 0.36);
       transform: translateY(-1px);
     }
 
@@ -172,24 +175,24 @@
 
     .btn-cancel-order {
       appearance: none;
-      border: 1px solid #fda4af;
-      background: #fff1f2;
-      color: var(--danger);
+      border: 1.5px solid #f472b6;
+      background: linear-gradient(180deg, #fdf2f8 0%, #ffedd5 100%);
+      color: #be185d;
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
 
     .btn-cancel-order:hover:not(:disabled) {
-      background: linear-gradient(180deg, #f43f5e 0%, var(--danger) 100%);
-      border-color: var(--danger);
+      background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+      border-color: #db2777;
       color: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
     }
 
     .btn-cancel-order:disabled {
@@ -200,8 +203,8 @@
 
     /* ฟอร์มเพิ่มรายการ */
     .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf6 100%);
+      border: 1.5px solid #fdba74;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 20px 22px;
@@ -210,9 +213,9 @@
 
     .form-title {
       margin: 0 0 14px;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--text);
+      color: #9a3412;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -221,10 +224,10 @@
     .form-title::before {
       content: "";
       display: inline-block;
-      width: 5px;
-      height: 18px;
+      width: 6px;
+      height: 20px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #4f46e5 0%, #10b981 100%);
+      background: linear-gradient(180deg, var(--pink) 0%, var(--orange) 100%);
     }
 
     .form-grid {
@@ -241,46 +244,45 @@
     }
 
     .form-field label {
-      font-size: 0.81rem;
-      font-weight: 700;
-      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #431407;
     }
 
     .form-input {
       width: 100%;
       padding: 9px 12px;
-      border: 1px solid var(--border);
+      border: 1.5px solid #fed7aa;
       border-radius: var(--radius-sm);
       font-family: inherit;
       font-size: 0.88rem;
       color: var(--text);
-      background: var(--surface-subtle);
+      background: #ffffff;
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .form-input:hover {
-      background: #ffffff;
-      border-color: #cbd5e1;
+      border-color: #fb923c;
     }
 
     .form-input:focus {
       outline: none;
       background: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--pink);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .form-input.is-invalid {
       border-color: #dc2626;
       background: #fef2f2;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
     }
 
     .field-error {
       display: none;
       font-size: 0.77rem;
       color: #dc2626;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .field-error.is-visible {
@@ -295,16 +297,16 @@
       gap: 12px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border);
+      border-top: 1.5px dashed #fdba74;
     }
 
     .form-meta {
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .form-meta strong {
-      color: #1e293b;
+      color: #be185d;
     }
 
     @media (max-width: 900px) {
@@ -382,19 +384,19 @@
       display: block;
     }
 
-    /* แถบสรุปสถานะด้านบนตาราง */
+    /* แถบสรุปสถานะด้านบนตาราง (3 สถานะหลักตามลำดับ) */
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
 
     .summary-box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 13px 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
@@ -403,33 +405,56 @@
     }
 
     .summary-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #431407;
     }
 
     .summary-value {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
-      color: var(--text);
+      padding: 2px 10px;
+      border-radius: 999px;
     }
 
-    .summary-box.is-not-shipped { border-left: 4px solid #e11d48; }
-    .summary-box.is-shipping     { border-left: 4px solid #d97706; }
-    .summary-box.is-delivered    { border-left: 4px solid #059669; }
-    .summary-box.is-cancelled    { border-left: 4px solid #64748b; }
+    .summary-box.is-not-shipped {
+      border-left: 5px solid var(--pink);
+      background: linear-gradient(90deg, #fdf2f8 0%, #ffffff 45%);
+    }
+    .summary-box.is-not-shipped .summary-value {
+      color: #be185d;
+      background: #fce7f3;
+    }
 
-    @media (max-width: 820px) {
+    .summary-box.is-shipping {
+      border-left: 5px solid var(--orange);
+      background: linear-gradient(90deg, #fff7ed 0%, #ffffff 45%);
+    }
+    .summary-box.is-shipping .summary-value {
+      color: #c2410c;
+      background: #ffedd5;
+    }
+
+    .summary-box.is-delivered {
+      border-left: 5px solid #059669;
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 45%);
+    }
+    .summary-box.is-delivered .summary-value {
+      color: #047857;
+      background: #d1fae5;
+    }
+
+    @media (max-width: 720px) {
       .summary-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
       }
     }
 
     /* การ์ดตาราง: ออกแบบให้ไม่ล้นจอ iPad (768px - 1024px) */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid #fdba74;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
@@ -444,22 +469,22 @@
     }
 
     table.data-table thead th {
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-      color: #334155;
-      font-size: 0.73rem;
+      background: linear-gradient(90deg, #fdf2f8 0%, #ffedd5 100%);
+      color: #9a3412;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       text-align: left;
       padding: 12px 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid #fdba74;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
     table.data-table tbody td {
       padding: 11px 8px;
-      border-bottom: 1px solid #edf2f7;
+      border-bottom: 1px solid #ffedd5;
       vertical-align: middle;
       font-size: 0.84rem;
       overflow-wrap: anywhere;
@@ -472,11 +497,11 @@
     }
 
     table.data-table tbody tr:nth-child(even) {
-      background: rgba(248, 250, 252, 0.7);
+      background: #fffaf5;
     }
 
     table.data-table tbody tr:hover {
-      background: #eef2ff;
+      background: #fdf2f8;
     }
 
     /* สัดส่วนความกว้าง 7 คอลัมน์ที่พอดีกับหน้าจอ iPad */
@@ -493,19 +518,19 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      font-weight: 700;
-      color: #1e293b;
+      font-weight: 800;
+      color: #c2410c;
     }
 
     .phone-link {
-      color: #1e293b;
+      color: #1c1917;
       text-decoration: none;
       font-variant-numeric: tabular-nums;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .phone-link:hover {
-      color: var(--accent);
+      color: var(--pink-dark);
       text-decoration: underline;
     }
 
@@ -520,15 +545,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.73rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #1e293b;
+      font-weight: 800;
+      background: #ffedd5;
+      color: #9a3412;
       max-width: 100%;
       overflow-wrap: anywhere;
-      border: 1px solid transparent;
+      border: 1px solid #fdba74;
     }
 
     .status-pill::before {
@@ -547,15 +572,15 @@
     }
 
     .status-pill.is-pending {
-      background: #fef3c7;
-      color: #b45309;
-      border-color: #fcd34d;
+      background: #ffedd5;
+      color: #c2410c;
+      border-color: #fb923c;
     }
 
     .status-pill.is-cancel {
-      background: #ffe4e6;
-      color: #be123c;
-      border-color: #fda4af;
+      background: #fce7f3;
+      color: #be185d;
+      border-color: #f472b6;
     }
 
     .state-row td {
@@ -705,10 +730,6 @@
         <span class="summary-label">ส่งสำเร็จ</span>
         <span id="countDelivered" class="summary-value">0</span>
       </div>
-      <div class="summary-box is-cancelled">
-        <span class="summary-label">ยกเลิกการจัดส่ง</span>
-        <span id="countCancelled" class="summary-value">0</span>
-      </div>
     </section>
 
     <section class="card">
@@ -738,10 +759,9 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fso5X6v2S5qaXqt3eKBVGA_xJ_rQNDd";
     const TABLE_NAME = "lazaee";
 
-    // [อัปเดต] ระยะเวลาเปลี่ยนแต่ละขั้นประมาณ 1 นาที (60,000 ms)
+    // ระยะเวลาเปลี่ยนแต่ละขั้นประมาณ 1 นาที (60,000 ms)
     const STATUS_STEP_INTERVAL_MS = 60000;
     const INITIAL_STATUS = "ยังไม่ได้จัดส่ง";
-    const CANCELLED_STATUS = "ยกเลิกการจัดส่ง";
 
     const tableBody = document.getElementById("tableBody");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -749,7 +769,6 @@
     const countNotShippedEl = document.getElementById("countNotShipped");
     const countShippingEl = document.getElementById("countShipping");
     const countDeliveredEl = document.getElementById("countDelivered");
-    const countCancelledEl = document.getElementById("countCancelled");
     const errorPanel = document.getElementById("errorPanel");
     const errorMessage = document.getElementById("errorMessage");
     const errorDetail = document.getElementById("errorDetail");
@@ -857,29 +876,21 @@
       return s === "ส่งสำเร็จ" || s === "ส่งสำเร็ว" || s === "ส่งแล้ว" || s === "สำเร็จ";
     }
 
-    function isCancelledStatus(statusVal) {
-      const s = String(statusVal || "").trim();
-      return s === "ยกเลิกการจัดส่ง" || s === "ยกเลิก" || s === "cancelled" || s === "canceled";
-    }
-
-    // ยกเลิกการจัดส่งได้เฉพาะเมื่อยังไม่ "ส่งสำเร็จ" และยังไม่ถูกยกเลิก
+    // ยกเลิกการจัดส่งได้เฉพาะเมื่อยังไม่ "ส่งสำเร็จ"
     function canCancelOrder(statusVal) {
       if (!statusVal) return false;
-      return !isDeliveredSuccessStatus(statusVal) && !isCancelledStatus(statusVal);
+      return !isDeliveredSuccessStatus(statusVal);
     }
 
     function updateSummaryCounts(rows) {
       let notShipped = 0;
       let shipping = 0;
       let delivered = 0;
-      let cancelled = 0;
 
       for (const r of rows) {
         const s = String(r.status || "").trim();
         if (isDeliveredSuccessStatus(s)) {
           delivered++;
-        } else if (isCancelledStatus(s)) {
-          cancelled++;
         } else if (s === "กำลังจัดส่ง") {
           shipping++;
         } else if (s === "ยังไม่ได้จัดส่ง" || s === "ยังไม่จัดส่ง" || s === "ยังไม่ได้ส่ง") {
@@ -890,7 +901,6 @@
       countNotShippedEl.textContent = notShipped.toLocaleString("th-TH");
       countShippingEl.textContent = shipping.toLocaleString("th-TH");
       countDeliveredEl.textContent = delivered.toLocaleString("th-TH");
-      countCancelledEl.textContent = cancelled.toLocaleString("th-TH");
     }
 
     function formatValue(val) {
@@ -1012,7 +1022,7 @@
           pill.textContent = statusText;
           wrap.appendChild(pill);
 
-          // ปุ่ม "ยกเลิกการจัดส่ง" เฉพาะรายการที่ยังไม่ "ส่งสำเร็จ" และยังไม่ถูกยกเลิก
+          // ปุ่ม "ยกเลิกการจัดส่ง" เฉพาะรายการที่ยังไม่ "ส่งสำเร็จ" (กดแล้วลบแถว/รายการนั้นออกทันที)
           if (rowKey && canCancelOrder(row.status)) {
             const cancelBtn = document.createElement("button");
             cancelBtn.type = "button";
@@ -1170,7 +1180,45 @@
       }
     }
 
-    // ยกเลิกการจัดส่ง (เฉพาะรายการที่ยังไม่ส่งสำเร็จ) แล้วโหลดรายการใหม่
+    async function deleteRowById(rowId) {
+      const baseUrl = SUPABASE_REST_URL.endsWith("/")
+        ? SUPABASE_REST_URL
+        : `${SUPABASE_REST_URL}/`;
+      const endpoint = `${baseUrl}${encodeURIComponent(TABLE_NAME)}?id=eq.${encodeURIComponent(rowId)}`;
+
+      const response = await fetch(endpoint, {
+        method: "DELETE",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          "Accept": "application/json"
+        }
+      });
+
+      const rawText = await response.text();
+      let parsedData = null;
+      try {
+        parsedData = rawText ? JSON.parse(rawText) : null;
+      } catch (_) {
+        parsedData = null;
+      }
+
+      if (!response.ok) {
+        const apiMsg =
+          (parsedData && (parsedData.message || parsedData.error || parsedData.hint)) ||
+          `HTTP ${response.status} ${response.statusText}`;
+        throw Object.assign(new Error(apiMsg), {
+          detail: JSON.stringify({
+            status: response.status,
+            statusText: response.statusText,
+            endpoint,
+            response: parsedData ?? rawText
+          }, null, 2)
+        });
+      }
+    }
+
+    // ยกเลิกการจัดส่ง: ลบช่อง/รายการนั้นออกจากตารางและโหลดรายการใหม่
     async function handleCancelOrder(rowId) {
       const rowKey = String(rowId);
       if (updatingRowIds.has(rowKey)) return;
@@ -1185,10 +1233,10 @@
       renderRows(currentRows);
 
       try {
-        await updateRowStatusSequential(rowId, CANCELLED_STATUS);
+        await deleteRowById(rowId);
         await fetchLazaee({ silent: true });
       } catch (err) {
-        console.error(`Error cancelling order id=${rowId}:`, err);
+        console.error(`Error cancelling/deleting order id=${rowId}:`, err);
         showError(
           err && err.message ? err.message : "ไม่สามารถยกเลิกการจัดส่งได้",
           err && err.detail ? err.detail : String(err)
@@ -1210,7 +1258,6 @@
           if (row.id === null || row.id === undefined) continue;
           const rowKey = String(row.id);
           if (updatingRowIds.has(rowKey)) continue;
-          if (isCancelledStatus(row.status)) continue;
 
           const nextStatus = getNextSequentialStatus(row.status);
           if (!nextStatus) continue;
@@ -1246,43 +1293,8 @@
       updatingRowIds.add(rowKey);
       renderRows(currentRows);
 
-      const baseUrl = SUPABASE_REST_URL.endsWith("/")
-        ? SUPABASE_REST_URL
-        : `${SUPABASE_REST_URL}/`;
-      const endpoint = `${baseUrl}${encodeURIComponent(TABLE_NAME)}?id=eq.${encodeURIComponent(rowId)}`;
-
       try {
-        const response = await fetch(endpoint, {
-          method: "DELETE",
-          headers: {
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            "Accept": "application/json"
-          }
-        });
-
-        const rawText = await response.text();
-        let parsedData = null;
-        try {
-          parsedData = rawText ? JSON.parse(rawText) : null;
-        } catch (_) {
-          parsedData = null;
-        }
-
-        if (!response.ok) {
-          const apiMsg =
-            (parsedData && (parsedData.message || parsedData.error || parsedData.hint)) ||
-            `HTTP ${response.status} ${response.statusText}`;
-          throw Object.assign(new Error(apiMsg), {
-            detail: JSON.stringify({
-              status: response.status,
-              statusText: response.statusText,
-              endpoint,
-              response: parsedData ?? rawText
-            }, null, 2)
-          });
-        }
-
+        await deleteRowById(rowId);
         await fetchLazaee({ silent: true });
       } catch (err) {
         console.error(`Error completing/deleting order id=${rowId}:`, err);
