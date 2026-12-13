@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazaee — รายการทั้งหมด</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Sarabun", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* แผงแสดง Error บนหน้าจอ */
+    .error-panel {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.06);
+    }
+
+    .error-panel.is-visible {
+      display: block;
+    }
+
+    .error-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .error-dismiss {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .error-dismiss:hover {
+      background: rgba(153, 27, 27, 0.08);
+    }
+
+    .error-message {
+      margin: 0;
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+
+    .error-detail {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+
+    .error-detail.has-detail {
+      display: block;
+    }
+
+    /* การ์ดตาราง: ออกแบบให้ไม่ล้นจอ iPad (768px - 1024px) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    table.data-table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.data-table thead th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    table.data-table tbody td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* สัดส่วนความกว้างคอลัมน์ที่พอดีกับหน้าจอ iPad */
+    .col-id      { width: 8%; }
+    .col-product { width: 20%; }
+    .col-customer{ width: 17%; }
+    .col-status  { width: 13%; }
+    .col-address { width: 28%; }
+    .col-price   { width: 14%; text-align: right; }
+
+    th.col-price,
+    td.col-price {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .status-pill.is-done {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-pill.is-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-pill.is-cancel {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .state-row td {
+      text-align: center !important;
+      padding: 28px 16px !important;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ปรับแต่งเพิ่มเติมสำหรับ iPad และหน้าจอขนาดกลาง */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 14px;
+      }
+
+      table.data-table thead th,
+      table.data-table tbody td {
+        padding: 9px 7px;
+        font-size: 0.8rem;
+      }
+
+      .col-id      { width: 8%; }
+      .col-product { width: 20%; }
+      .col-customer{ width: 16%; }
+      .col-status  { width: 14%; }
+      .col-address { width: 28%; }
+      .col-price   { width: 14%; }
+    }
+
+    /* รองรับจอแคบมาก (เช่น แบ่งหน้าจอ iPad Split View หรือมือถือ) */
+    @media (max-width: 640px) {
+      table.data-table thead {
+        display: none;
+      }
+
+      table.data-table,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+
+      table.data-table tr {
+        border-bottom: 2px solid var(--border);
+        padding: 8px 0;
+      }
+
+      table.data-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        border-bottom: 1px dashed var(--border);
+        padding: 7px 12px;
+        text-align: left !important;
+        white-space: normal;
+      }
+
+      table.data-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      table.data-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 0.78rem;
+        flex: 0 0 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-group">
+        <h1>ตาราง Lazaee</h1>
+        <p>แสดงรายการทั้งหมดจาก Supabase REST API</p>
+      </div>
+      <div class="toolbar">
+        <span id="rowCountBadge" class="badge">ทั้งหมด 0 รายการ</span>
+        <button id="refreshBtn" type="button" class="btn">รีเฟรชข้อมูล</button>
+      </div>
+    </header>
+
+    <!-- แผงแสดง Error บนหน้าจอ -->
+    <section id="errorPanel" class="error-panel" role="alert" aria-live="assertive">
+      <div class="error-header">
+        <span>เกิดข้อผิดพลาดในการดึงข้อมูล</span>
+        <button id="dismissErrorBtn" type="button" class="error-dismiss">ปิด</button>
+      </div>
+      <p id="errorMessage" class="error-message"></p>
+      <pre id="errorDetail" class="error-detail"></pre>
+    </section>
+
+    <section class="card">
+      <table class="data-table" aria-label="รายการในตาราง lazaee">
+        <thead>
+          <tr>
+            <th class="col-id" scope="col">id</th>
+            <th class="col-product" scope="col">product</th>
+            <th class="col-customer" scope="col">customer</th>
+            <th class="col-status" scope="col">status</th>
+            <th class="col-address" scope="col">address</th>
+            <th class="col-price" scope="col">price</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="state-row">
+            <td colspan="6">กำลังโหลดข้อมูล...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_REST_URL = "https://ilvnchuzldsqpnqwbauw.supabase.co/rest/v1/";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fso5X6v2S5qaXqt3eKBVGA_xJ_rQNDd";
+    const TABLE_NAME = "lazaee";
+
+    const tableBody = document.getElementById("tableBody");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const rowCountBadge = document.getElementById("rowCountBadge");
+    const errorPanel = document.getElementById("errorPanel");
+    const errorMessage = document.getElementById("errorMessage");
+    const errorDetail = document.getElementById("errorDetail");
+    const dismissErrorBtn = document.getElementById("dismissErrorBtn");
+
+    function showError(message, detail = "") {
+      errorMessage.textContent = message;
+      if (detail) {
+        errorDetail.textContent = detail;
+        errorDetail.classList.add("has-detail");
+      } else {
+        errorDetail.textContent = "";
+        errorDetail.classList.remove("has-detail");
+      }
+      errorPanel.classList.add("is-visible");
+    }
+
+    function clearError() {
+      errorPanel.classList.remove("is-visible");
+      errorMessage.textContent = "";
+      errorDetail.textContent = "";
+      errorDetail.classList.remove("has-detail");
+    }
+
+    function formatValue(val) {
+      if (val === null || val === undefined || val === "") {
+        return "-";
+      }
+      return String(val);
+    }
+
+    function formatPrice(val) {
+      if (val === null || val === undefined || val === "") {
+        return "-";
+      }
+      const num = Number(val);
+      if (Number.isNaN(num)) {
+        return String(val);
+      }
+      return num.toLocaleString("th-TH", {
+        minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getStatusClass(statusVal) {
+      const s = String(statusVal || "").toLowerCase().trim();
+      if (["done", "completed", "success", "paid", "delivered", "สำเร็จ", "ส่งแล้ว", "ชำระแล้ว"].includes(s)) {
+        return "status-pill is-done";
+      }
+      if (["pending", "processing", "shipping", "รอดำเนินการ", "กำลังจัดส่ง", "รอชำระ"].includes(s)) {
+        return "status-pill is-pending";
+      }
+      if (["cancel", "cancelled", "canceled", "failed", "refunded", "ยกเลิก", "ล้มเหลว"].includes(s)) {
+        return "status-pill is-cancel";
+      }
+      return "status-pill";
+    }
+
+    function renderRows(rows) {
+      tableBody.innerHTML = "";
+      rowCountBadge.textContent = `ทั้งหมด ${rows.length.toLocaleString("th-TH")} รายการ`;
+
+      if (!Array.isArray(rows) || rows.length === 0) {
+        const tr = document.createElement("tr");
+        tr.className = "state-row";
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.textContent = "ไม่พบข้อมูลในตาราง lazaee";
+        tr.appendChild(td);
+        tableBody.appendChild(tr);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      for (const row of rows) {
+        const tr = document.createElement("tr");
+
+        const tdId = document.createElement("td");
+        tdId.className = "col-id";
+        tdId.dataset.label = "id";
+        tdId.textContent = formatValue(row.id);
+
+        const tdProduct = document.createElement("td");
+        tdProduct.className = "col-product";
+        tdProduct.dataset.label = "product";
+        tdProduct.textContent = formatValue(row.product);
+
+        const tdCustomer = document.createElement("td");
+        tdCustomer.className = "col-customer";
+        tdCustomer.dataset.label = "customer";
+        tdCustomer.textContent = formatValue(row.customer);
+
+        const tdStatus = document.createElement("td");
+        tdStatus.className = "col-status";
+        tdStatus.dataset.label = "status";
+        const statusText = formatValue(row.status);
+        if (statusText === "-") {
+          tdStatus.textContent = "-";
+        } else {
+          const pill = document.createElement("span");
+          pill.className = getStatusClass(row.status);
+          pill.textContent = statusText;
+          tdStatus.appendChild(pill);
+        }
+
+        const tdAddress = document.createElement("td");
+        tdAddress.className = "col-address";
+        tdAddress.dataset.label = "address";
+        tdAddress.textContent = formatValue(row.address);
+
+        const tdPrice = document.createElement("td");
+        tdPrice.className = "col-price";
+        tdPrice.dataset.label = "price";
+        tdPrice.textContent = formatPrice(row.price);
+
+        tr.append(tdId, tdProduct, tdCustomer, tdStatus, tdAddress, tdPrice);
+        fragment.appendChild(tr);
+      }
+
+      tableBody.appendChild(fragment);
+    }
+
+    async function fetchLazaee() {
+      clearError();
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "กำลังโหลด...";
+      tableBody.innerHTML = `<tr class="state-row"><td colspan="6">กำลังดึงข้อมูลจากตาราง lazaee...</td></tr>`;
+
+      const baseUrl = SUPABASE_REST_URL.endsWith("/")
+        ? SUPABASE_REST_URL
+        : `${SUPABASE_REST_URL}/`;
+      const endpoint = `${baseUrl}${encodeURIComponent(TABLE_NAME)}?select=id,product,customer,status,address,price&order=id.asc`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            "Accept": "application/json"
+          }
+        });
+
+        const rawText = await response.text();
+        let parsedData = null;
+        try {
+          parsedData = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {
+          parsedData = null;
+        }
+
+        if (!response.ok) {
+          const apiMsg =
+            (parsedData && (parsedData.message || parsedData.error || parsedData.hint)) ||
+            `HTTP ${response.status} ${response.statusText}`;
+          const detailObj = {
+            status: response.status,
+            statusText: response.statusText,
+            endpoint,
+            response: parsedData ?? rawText
+          };
+          throw Object.assign(new Error(apiMsg), {
+            detail: JSON.stringify(detailObj, null, 2)
+          });
+        }
+
+        if (!Array.isArray(parsedData)) {
+          throw Object.assign(new Error("รูปแบบข้อมูลที่ได้รับไม่ใช่ Array"), {
+            detail: JSON.stringify(parsedData, null, 2)
+          });
+        }
+
+        renderRows(parsedData);
+      } catch (err) {
+        console.error("Error fetching lazaee:", err);
+        const msg = err && err.message ? err.message : "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้";
+        const detail =
+          err && err.detail
+            ? err.detail
+            : `Endpoint: ${endpoint}\nError: ${String(err)}`;
+
+        showError(msg, detail);
+        rowCountBadge.textContent = "เกิดข้อผิดพลาด";
+        tableBody.innerHTML = `<tr class="state-row"><td colspan="6">ไม่สามารถแสดงข้อมูลได้ กรุณาตรวจสอบแผงแจ้งเตือนด้านบน</td></tr>`;
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "รีเฟรชข้อมูล";
+      }
+    }
+
+    dismissErrorBtn.addEventListener("click", clearError);
+    refreshBtn.addEventListener("click", fetchLazaee);
+
+    document.addEventListener("DOMContentLoaded", fetchLazaee);
+  </script>
+</body>
+</html>
