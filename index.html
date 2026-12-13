@@ -6,27 +6,31 @@
   <title>Lazaee — รายการทั้งหมด</title>
   <style>
     :root {
-      --bg: #eef2f7;
-      --bg-grad: radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
-                 radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 38%),
-                 #f1f5f9;
+      --bg-base: #eef2ff;
+      --bg-grad:
+        radial-gradient(circle at 8% 6%, rgba(79, 70, 229, 0.14), transparent 38%),
+        radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.08), transparent 45%),
+        linear-gradient(180deg, #f1f5f9 0%, #e8eef6 100%);
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: #dbe3ee;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.14);
       --success: #059669;
       --success-hover: #047857;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
       --error-bg: #fef2f2;
       --error-border: #fecaca;
       --error-text: #991b1b;
-      --radius: 14px;
-      --radius-sm: 9px;
-      --shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -49,9 +53,10 @@
       width: 100%;
       max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 20px 36px;
+      padding: 24px 20px 40px;
     }
 
+    /* ส่วนหัวตกแต่งสไตล์การ์ดพรีเมียม */
     .header {
       display: flex;
       flex-wrap: wrap;
@@ -59,19 +64,20 @@
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 18px;
-      padding: 18px 22px;
-      background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 20px 24px;
+      background: linear-gradient(125deg, #ffffff 0%, #f5f7ff 55%, #ecfdf5 100%);
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--accent);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
     .title-group h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #0f172a 0%, #1e40af 100%);
+      background: linear-gradient(90deg, #1e1b4b 0%, #4f46e5 55%, #059669 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -90,41 +96,41 @@
     }
 
     .badge {
-      background: var(--surface-subtle);
+      background: #ffffff;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 13px;
+      color: #1e293b;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-sm);
     }
 
     .badge.is-live {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1d4ed8;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border-color: #a5b4fc;
+      color: #3730a3;
     }
 
     .btn {
       appearance: none;
       border: 1px solid var(--accent);
-      background: linear-gradient(180deg, #3b82f6 0%, var(--accent) 100%);
+      background: linear-gradient(180deg, #6366f1 0%, var(--accent) 100%);
       color: #ffffff;
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
-      background: linear-gradient(180deg, #2563eb 0%, var(--accent-hover) 100%);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      background: linear-gradient(180deg, #4f46e5 0%, var(--accent-hover) 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
       transform: translateY(-1px);
     }
 
@@ -144,11 +150,11 @@
       background: linear-gradient(180deg, #10b981 0%, var(--success) 100%);
       color: #ffffff;
       padding: 5px 10px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
       transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
@@ -164,33 +170,61 @@
       transform: none;
     }
 
+    .btn-cancel-order {
+      appearance: none;
+      border: 1px solid #fda4af;
+      background: #fff1f2;
+      color: var(--danger);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cancel-order:hover:not(:disabled) {
+      background: linear-gradient(180deg, #f43f5e 0%, var(--danger) 100%);
+      border-color: var(--danger);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-cancel-order:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     /* ฟอร์มเพิ่มรายการ */
     .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px 20px;
+      padding: 20px 22px;
       margin-bottom: 18px;
     }
 
     .form-title {
       margin: 0 0 14px;
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .form-title::before {
       content: "";
       display: inline-block;
-      width: 4px;
-      height: 16px;
+      width: 5px;
+      height: 18px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #3b82f6, #10b981);
+      background: linear-gradient(180deg, #4f46e5 0%, #10b981 100%);
     }
 
     .form-grid {
@@ -208,7 +242,7 @@
 
     .form-field label {
       font-size: 0.81rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #334155;
     }
 
@@ -226,6 +260,7 @@
 
     .form-input:hover {
       background: #ffffff;
+      border-color: #cbd5e1;
     }
 
     .form-input:focus {
@@ -260,12 +295,16 @@
       gap: 12px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px dashed var(--border);
     }
 
     .form-meta {
       font-size: 0.81rem;
       color: var(--muted);
+    }
+
+    .form-meta strong {
+      color: #1e293b;
     }
 
     @media (max-width: 900px) {
@@ -343,6 +382,50 @@
       display: block;
     }
 
+    /* แถบสรุปสถานะด้านบนตาราง */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .summary-box.is-not-shipped { border-left: 4px solid #e11d48; }
+    .summary-box.is-shipping     { border-left: 4px solid #d97706; }
+    .summary-box.is-delivered    { border-left: 4px solid #059669; }
+    .summary-box.is-cancelled    { border-left: 4px solid #64748b; }
+
+    @media (max-width: 820px) {
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     /* การ์ดตาราง: ออกแบบให้ไม่ล้นจอ iPad (768px - 1024px) */
     .card {
       background: var(--surface);
@@ -361,14 +444,14 @@
     }
 
     table.data-table thead th {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      color: #475569;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      color: #334155;
       font-size: 0.73rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       text-align: left;
-      padding: 11px 8px;
+      padding: 12px 8px;
       border-bottom: 1px solid var(--border);
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -376,7 +459,7 @@
 
     table.data-table tbody td {
       padding: 11px 8px;
-      border-bottom: 1px solid #eef2f6;
+      border-bottom: 1px solid #edf2f7;
       vertical-align: middle;
       font-size: 0.84rem;
       overflow-wrap: anywhere;
@@ -389,20 +472,20 @@
     }
 
     table.data-table tbody tr:nth-child(even) {
-      background: rgba(248, 250, 252, 0.55);
+      background: rgba(248, 250, 252, 0.7);
     }
 
     table.data-table tbody tr:hover {
-      background: #eff6ff;
+      background: #eef2ff;
     }
 
     /* สัดส่วนความกว้าง 7 คอลัมน์ที่พอดีกับหน้าจอ iPad */
     .col-id       { width: 6%; }
-    .col-product  { width: 15%; }
-    .col-customer { width: 14%; }
-    .col-phone    { width: 14%; }
-    .col-status   { width: 18%; }
-    .col-address  { width: 21%; }
+    .col-product  { width: 14%; }
+    .col-customer { width: 13%; }
+    .col-phone    { width: 13%; }
+    .col-status   { width: 22%; }
+    .col-address  { width: 20%; }
     .col-price    { width: 12%; text-align: right; }
 
     th.col-price,
@@ -410,7 +493,8 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      font-weight: 600;
+      font-weight: 700;
+      color: #1e293b;
     }
 
     .phone-link {
@@ -459,19 +543,19 @@
     .status-pill.is-done {
       background: #dcfce7;
       color: #15803d;
-      border-color: #bbf7d0;
+      border-color: #86efac;
     }
 
     .status-pill.is-pending {
       background: #fef3c7;
       color: #b45309;
-      border-color: #fde68a;
+      border-color: #fcd34d;
     }
 
     .status-pill.is-cancel {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fecaca;
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fda4af;
     }
 
     .state-row td {
@@ -494,11 +578,11 @@
       }
 
       .col-id       { width: 6%; }
-      .col-product  { width: 15%; }
-      .col-customer { width: 14%; }
-      .col-phone    { width: 15%; }
-      .col-status   { width: 18%; }
-      .col-address  { width: 20%; }
+      .col-product  { width: 14%; }
+      .col-customer { width: 13%; }
+      .col-phone    { width: 14%; }
+      .col-status   { width: 22%; }
+      .col-address  { width: 19%; }
       .col-price    { width: 12%; }
     }
 
@@ -554,7 +638,7 @@
         <p>แสดงรายการทั้งหมดจาก Supabase REST API (รวมเบอร์โทร และการเดินสถานะอัตโนมัติ)</p>
       </div>
       <div class="toolbar">
-        <span id="progressionBadge" class="badge is-live">เดินสถานะทุก 10 วิ</span>
+        <span id="progressionBadge" class="badge is-live">เดินสถานะทุก ~1 นาที</span>
         <span id="rowCountBadge" class="badge">ทั้งหมด 0 รายการ</span>
         <button id="refreshBtn" type="button" class="btn">รีเฟรชข้อมูล</button>
       </div>
@@ -591,7 +675,7 @@
         </div>
 
         <div class="form-footer">
-          <span class="form-meta">ลำดับสถานะ: <strong>ยังไม่ได้จัดส่ง → กำลังจัดส่ง → ส่งสำเร็จ</strong> (ไม่ข้ามขั้น) • ราคา: <strong>สุ่ม 50–2,000 บาท</strong></span>
+          <span class="form-meta">เริ่มจาก <strong>ยังไม่ได้จัดส่ง</strong> → <strong>กำลังจัดส่ง</strong> → <strong>ส่งสำเร็จ</strong> (~1 นาที/ขั้น, ไม่ข้ามขั้น) • ราคา: <strong>สุ่ม 50–2,000 บาท</strong></span>
           <button id="submitOrderBtn" type="submit" class="btn">บันทึก</button>
         </div>
       </form>
@@ -605,6 +689,26 @@
       </div>
       <p id="errorMessage" class="error-message"></p>
       <pre id="errorDetail" class="error-detail"></pre>
+    </section>
+
+    <!-- แถบสรุปจำนวนแต่ละสถานะ -->
+    <section class="summary-strip" aria-label="สรุปสถานะรายการ">
+      <div class="summary-box is-not-shipped">
+        <span class="summary-label">ยังไม่ได้จัดส่ง</span>
+        <span id="countNotShipped" class="summary-value">0</span>
+      </div>
+      <div class="summary-box is-shipping">
+        <span class="summary-label">กำลังจัดส่ง</span>
+        <span id="countShipping" class="summary-value">0</span>
+      </div>
+      <div class="summary-box is-delivered">
+        <span class="summary-label">ส่งสำเร็จ</span>
+        <span id="countDelivered" class="summary-value">0</span>
+      </div>
+      <div class="summary-box is-cancelled">
+        <span class="summary-label">ยกเลิกการจัดส่ง</span>
+        <span id="countCancelled" class="summary-value">0</span>
+      </div>
     </section>
 
     <section class="card">
@@ -634,13 +738,18 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fso5X6v2S5qaXqt3eKBVGA_xJ_rQNDd";
     const TABLE_NAME = "lazaee";
 
-    // [เพิ่มใหม่] ระยะเวลาเดินสถานะอัตโนมัติต่อขั้น (มิลลิวินาที: 10000 = 10 วินาที)
-    const STATUS_STEP_INTERVAL_MS = 10000;
-    const STATUS_FLOW = ["ยังไม่ได้จัดส่ง", "กำลังจัดส่ง", "ส่งสำเร็จ"];
+    // [อัปเดต] ระยะเวลาเปลี่ยนแต่ละขั้นประมาณ 1 นาที (60,000 ms)
+    const STATUS_STEP_INTERVAL_MS = 60000;
+    const INITIAL_STATUS = "ยังไม่ได้จัดส่ง";
+    const CANCELLED_STATUS = "ยกเลิกการจัดส่ง";
 
     const tableBody = document.getElementById("tableBody");
     const refreshBtn = document.getElementById("refreshBtn");
     const rowCountBadge = document.getElementById("rowCountBadge");
+    const countNotShippedEl = document.getElementById("countNotShipped");
+    const countShippingEl = document.getElementById("countShipping");
+    const countDeliveredEl = document.getElementById("countDelivered");
+    const countCancelledEl = document.getElementById("countCancelled");
     const errorPanel = document.getElementById("errorPanel");
     const errorMessage = document.getElementById("errorMessage");
     const errorDetail = document.getElementById("errorDetail");
@@ -653,7 +762,6 @@
     const addressInput = document.getElementById("addressInput");
     const submitOrderBtn = document.getElementById("submitOrderBtn");
 
-    // [เพิ่มใหม่] เก็บรายการแถวล่าสุด และกันการอัปเดตซ้ำซ้อนระหว่างรอคำขอเครือข่าย
     let currentRows = [];
     const updatingRowIds = new Set();
     let isProgressionTickRunning = false;
@@ -732,10 +840,10 @@
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    // [เพิ่มใหม่] คืนสถานะถัดไปตามลำดับไม่ข้ามขั้น หรือ null หากถึงขั้นสุดท้ายแล้ว
+    // คืนสถานะถัดไปตามลำดับไม่ข้ามขั้น: ยังไม่ได้จัดส่ง -> กำลังจัดส่ง -> ส่งสำเร็จ
     function getNextSequentialStatus(statusVal) {
       const s = String(statusVal || "").trim();
-      if (s === "ยังไม่ได้จัดส่ง" || s === "ยังไม่จัดส่ง") {
+      if (s === "ยังไม่ได้จัดส่ง" || s === "ยังไม่จัดส่ง" || s === "ยังไม่ได้ส่ง") {
         return "กำลังจัดส่ง";
       }
       if (s === "กำลังจัดส่ง") {
@@ -746,7 +854,43 @@
 
     function isDeliveredSuccessStatus(statusVal) {
       const s = String(statusVal || "").trim();
-      return s === "ส่งสำเร็จ" || s === "ส่งสำเร็ว";
+      return s === "ส่งสำเร็จ" || s === "ส่งสำเร็ว" || s === "ส่งแล้ว" || s === "สำเร็จ";
+    }
+
+    function isCancelledStatus(statusVal) {
+      const s = String(statusVal || "").trim();
+      return s === "ยกเลิกการจัดส่ง" || s === "ยกเลิก" || s === "cancelled" || s === "canceled";
+    }
+
+    // ยกเลิกการจัดส่งได้เฉพาะเมื่อยังไม่ "ส่งสำเร็จ" และยังไม่ถูกยกเลิก
+    function canCancelOrder(statusVal) {
+      if (!statusVal) return false;
+      return !isDeliveredSuccessStatus(statusVal) && !isCancelledStatus(statusVal);
+    }
+
+    function updateSummaryCounts(rows) {
+      let notShipped = 0;
+      let shipping = 0;
+      let delivered = 0;
+      let cancelled = 0;
+
+      for (const r of rows) {
+        const s = String(r.status || "").trim();
+        if (isDeliveredSuccessStatus(s)) {
+          delivered++;
+        } else if (isCancelledStatus(s)) {
+          cancelled++;
+        } else if (s === "กำลังจัดส่ง") {
+          shipping++;
+        } else if (s === "ยังไม่ได้จัดส่ง" || s === "ยังไม่จัดส่ง" || s === "ยังไม่ได้ส่ง") {
+          notShipped++;
+        }
+      }
+
+      countNotShippedEl.textContent = notShipped.toLocaleString("th-TH");
+      countShippingEl.textContent = shipping.toLocaleString("th-TH");
+      countDeliveredEl.textContent = delivered.toLocaleString("th-TH");
+      countCancelledEl.textContent = cancelled.toLocaleString("th-TH");
     }
 
     function formatValue(val) {
@@ -793,7 +937,7 @@
       if (["pending", "processing", "shipping", "รอดำเนินการ", "กำลังจัดส่ง", "รอชำระ"].includes(s)) {
         return "status-pill is-pending";
       }
-      if (["cancel", "cancelled", "canceled", "failed", "refunded", "ยังไม่ได้ส่ง", "ยังไม่ได้จัดส่ง", "ยังไม่จัดส่ง", "ยกเลิก", "ล้มเหลว"].includes(s)) {
+      if (["cancel", "cancelled", "canceled", "failed", "refunded", "ยังไม่ได้ส่ง", "ยังไม่ได้จัดส่ง", "ยังไม่จัดส่ง", "ยกเลิกการจัดส่ง", "ยกเลิก", "ล้มเหลว"].includes(s)) {
         return "status-pill is-cancel";
       }
       return "status-pill";
@@ -803,6 +947,7 @@
       currentRows = Array.isArray(rows) ? rows : [];
       tableBody.innerHTML = "";
       rowCountBadge.textContent = `ทั้งหมด ${currentRows.length.toLocaleString("th-TH")} รายการ`;
+      updateSummaryCounts(currentRows);
 
       if (currentRows.length === 0) {
         const tr = document.createElement("tr");
@@ -819,6 +964,8 @@
 
       for (const row of currentRows) {
         const tr = document.createElement("tr");
+        const rowKey = row.id !== null && row.id !== undefined ? String(row.id) : "";
+        const isBusy = rowKey ? updatingRowIds.has(rowKey) : false;
 
         const tdId = document.createElement("td");
         tdId.className = "col-id";
@@ -865,13 +1012,24 @@
           pill.textContent = statusText;
           wrap.appendChild(pill);
 
-          // [เพิ่มใหม่] เมื่อสถานะเป็น "ส่งสำเร็จ" ให้แสดงปุ่ม "เสร็จสิ้น" เพื่อลบรายการออกและโหลดใหม่
-          if (isDeliveredSuccessStatus(row.status) && row.id !== null && row.id !== undefined) {
+          // ปุ่ม "ยกเลิกการจัดส่ง" เฉพาะรายการที่ยังไม่ "ส่งสำเร็จ" และยังไม่ถูกยกเลิก
+          if (rowKey && canCancelOrder(row.status)) {
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "btn-cancel-order";
+            cancelBtn.textContent = isBusy ? "กำลังยกเลิก..." : "ยกเลิกการจัดส่ง";
+            cancelBtn.disabled = isBusy;
+            cancelBtn.addEventListener("click", () => handleCancelOrder(row.id));
+            wrap.appendChild(cancelBtn);
+          }
+
+          // เมื่อสถานะเป็น "ส่งสำเร็จ" ให้แสดงปุ่ม "เสร็จสิ้น" เพื่อลบรายการออกและโหลดใหม่
+          if (rowKey && isDeliveredSuccessStatus(row.status)) {
             const completeBtn = document.createElement("button");
             completeBtn.type = "button";
             completeBtn.className = "btn-complete";
-            completeBtn.textContent = updatingRowIds.has(String(row.id)) ? "กำลังลบ..." : "เสร็จสิ้น";
-            completeBtn.disabled = updatingRowIds.has(String(row.id));
+            completeBtn.textContent = isBusy ? "กำลังลบ..." : "เสร็จสิ้น";
+            completeBtn.disabled = isBusy;
             completeBtn.addEventListener("click", () => handleCompleteOrder(row.id));
             wrap.appendChild(completeBtn);
           }
@@ -971,7 +1129,6 @@
       }
     }
 
-    // [เพิ่มใหม่] อัปเดตสถานะของแถวใน Supabase ทีละขั้นตามลำดับ
     async function updateRowStatusSequential(rowId, nextStatus) {
       const baseUrl = SUPABASE_REST_URL.endsWith("/")
         ? SUPABASE_REST_URL
@@ -1013,7 +1170,35 @@
       }
     }
 
-    // [เพิ่มใหม่] รันการเดินสถานะตามลำดับเมื่อเวลาผ่านไป (ครั้งละ 1 ขั้นต่อรอบ)
+    // ยกเลิกการจัดส่ง (เฉพาะรายการที่ยังไม่ส่งสำเร็จ) แล้วโหลดรายการใหม่
+    async function handleCancelOrder(rowId) {
+      const rowKey = String(rowId);
+      if (updatingRowIds.has(rowKey)) return;
+
+      const targetRow = currentRows.find((r) => String(r.id) === rowKey);
+      if (!targetRow || !canCancelOrder(targetRow.status)) {
+        return;
+      }
+
+      clearError();
+      updatingRowIds.add(rowKey);
+      renderRows(currentRows);
+
+      try {
+        await updateRowStatusSequential(rowId, CANCELLED_STATUS);
+        await fetchLazaee({ silent: true });
+      } catch (err) {
+        console.error(`Error cancelling order id=${rowId}:`, err);
+        showError(
+          err && err.message ? err.message : "ไม่สามารถยกเลิกการจัดส่งได้",
+          err && err.detail ? err.detail : String(err)
+        );
+      } finally {
+        updatingRowIds.delete(rowKey);
+        renderRows(currentRows);
+      }
+    }
+
     async function advanceStatusesOverTime() {
       if (isProgressionTickRunning || currentRows.length === 0) return;
       isProgressionTickRunning = true;
@@ -1025,6 +1210,7 @@
           if (row.id === null || row.id === undefined) continue;
           const rowKey = String(row.id);
           if (updatingRowIds.has(rowKey)) continue;
+          if (isCancelledStatus(row.status)) continue;
 
           const nextStatus = getNextSequentialStatus(row.status);
           if (!nextStatus) continue;
@@ -1052,7 +1238,6 @@
       }
     }
 
-    // [เพิ่มใหม่] ลบรายการเมื่อกดปุ่ม "เสร็จสิ้น" บนแถวที่ "ส่งสำเร็จ" แล้วโหลดรายการใหม่
     async function handleCompleteOrder(rowId) {
       const rowKey = String(rowId);
       if (updatingRowIds.has(rowKey)) return;
@@ -1196,7 +1381,7 @@
         customer: customerInput.value.trim(),
         phone: phoneInput.value.trim(),
         address: addressInput.value.trim(),
-        status: "กำลังจัดส่ง",
+        status: INITIAL_STATUS,
         price: generateRandomPrice(50, 2000)
       };
 
@@ -1213,4 +1398,3 @@
   </script>
 </body>
 </html>
-
